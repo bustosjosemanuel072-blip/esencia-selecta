@@ -3,146 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.tailwindcss.com"></script>
 <title>Esencia Selecta</title>
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-gray-100 font-sans">
 
-<header class="bg-black text-white p-4 flex justify-between items-center">
-<h1 class="text-2xl font-bold">Esencia Selecta</h1>
-<button id="btnCart" class="bg-green-600 px-4 py-2 rounded">
-🛒 Carrito (<span id="cart-count">0</span>)
-</button>
-</header>
+<h1 class="text-3xl text-center mt-6 font-bold">Esencia Selecta</h1>
+<p class="text-center mb-6">Perfumes en decants 5ml - $120 MXN</p>
 
-<div class="p-4 flex gap-2 justify-center flex-wrap">
-<button class="filtro bg-black text-white px-4 py-2 rounded" data-tipo="todos">Todos</button>
-<button class="filtro bg-blue-500 text-white px-4 py-2 rounded" data-tipo="fresco">Frescos</button>
-<button class="filtro bg-pink-500 text-white px-4 py-2 rounded" data-tipo="dulce">Dulces</button>
-<button class="filtro bg-purple-600 text-white px-4 py-2 rounded" data-tipo="noche">Noche</button>
-</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 p-4">
 
-<section id="productos" class="p-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></section>
-
-<div id="cart" class="fixed right-0 top-0 w-80 h-full bg-white shadow-lg p-4 hidden flex flex-col">
-<h2 class="text-xl font-bold mb-4">🧾 Pedido</h2>
-
-<div id="ticket" class="flex-1 overflow-y-auto bg-gray-100 p-2 rounded"></div>
-
-<p class="font-bold mt-3">Total: $<span id="total">0</span></p>
-
-<a id="whatsapp" target="_blank" class="bg-green-600 text-white text-center py-2 rounded mt-2">
-Comprar por WhatsApp
-</a>
-
-<button id="cerrar" class="bg-red-500 text-white py-2 mt-2 rounded">Cerrar</button>
-</div>
-
-<script>
-
-const productos = [
-{nombre:"Azzaro Pour Homme", tipo:"fresco", img:"https://fimgs.net/mdimg/perfume/375x500.803.jpg"},
-{nombre:"Acqua di Gio", tipo:"fresco", img:"https://fimgs.net/mdimg/perfume/375x500.410.jpg"},
-{nombre:"Star of Love", tipo:"dulce", img:"https://fimgs.net/mdimg/perfume/375x500.75649.jpg"},
-{nombre:"9 PM Afnan", tipo:"noche", img:"https://fimgs.net/mdimg/perfume/375x500.65410.jpg"},
-{nombre:"Invictus", tipo:"fresco", img:"https://fimgs.net/mdimg/perfume/375x500.18471.jpg"},
-{nombre:"Polo Sport", tipo:"fresco", img:"https://fimgs.net/mdimg/perfume/375x500.592.jpg"},
-{nombre:"Mandarin Sky", tipo:"dulce", img:"https://fimgs.net/mdimg/perfume/375x500.74393.jpg"}
-];
-
-let cart = [];
-let total = 0;
-const numero = "525539881674";
-
-function render(lista){
-const cont = document.getElementById("productos");
-cont.innerHTML = "";
-
-lista.forEach(p=>{
-cont.innerHTML += `
-<div class="bg-white p-3 rounded shadow">
-<img src="${p.img}" class="h-32 mx-auto object-contain">
-<h3 class="font-bold">${p.nombre}</h3>
+<!-- PERFUME -->
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.803.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Azzaro Pour Homme</h2>
 <p>$120 MXN</p>
-<button class="add bg-black text-white w-full mt-2 py-1 rounded" data-nombre="${p.nombre}">
-Agregar
-</button>
+
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Azzaro Pour Homme"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
 </div>
-`;
-});
-}
 
-// EVENTOS (esto hace que TODO funcione)
-document.addEventListener("click", e=>{
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.410.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Acqua di Gio</h2>
+<p>$120 MXN</p>
 
-if(e.target.classList.contains("filtro")){
-let tipo = e.target.dataset.tipo;
-if(tipo==="todos") render(productos);
-else render(productos.filter(p=>p.tipo===tipo));
-}
-
-if(e.target.classList.contains("add")){
-addToCart(e.target.dataset.nombre);
-}
-
-if(e.target.classList.contains("delete")){
-removeItem(e.target.dataset.index);
-}
-
-});
-
-function addToCart(nombre){
-cart.push(nombre);
-total += 120;
-updateCart();
-}
-
-function removeItem(i){
-cart.splice(i,1);
-total -= 120;
-updateCart();
-}
-
-function updateCart(){
-document.getElementById("cart-count").innerText = cart.length;
-
-let ticket = document.getElementById("ticket");
-ticket.innerHTML = "";
-
-cart.forEach((item,i)=>{
-ticket.innerHTML += `
-<div class="flex justify-between border-b py-1">
-<span>${item}</span>
-<div>
-$120 
-<button class="delete text-red-500 ml-2" data-index="${i}">X</button>
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Acqua di Gio"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
 </div>
+
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.65410.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">9 PM Afnan</h2>
+<p>$120 MXN</p>
+
+<a href="https://wa.me/525539881674?text=Hola quiero comprar 9 PM Afnan"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
 </div>
-`;
-});
 
-document.getElementById("total").innerText = total;
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.75649.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Star of Love</h2>
+<p>$120 MXN</p>
 
-let msg = "Hola quiero comprar:%0A";
-cart.forEach(i=> msg += "- "+i+" ($120)%0A");
-msg += "%0ATotal: $"+total;
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Star of Love"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
+</div>
 
-document.getElementById("whatsapp").href =
-https://wa.me/${numero}?text=${msg};
-}
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.18471.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Invictus</h2>
+<p>$120 MXN</p>
 
-document.getElementById("btnCart").onclick = ()=>{
-document.getElementById("cart").classList.toggle("hidden");
-};
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Invictus"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
+</div>
 
-document.getElementById("cerrar").onclick = ()=>{
-document.getElementById("cart").classList.add("hidden");
-};
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.592.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Polo Sport</h2>
+<p>$120 MXN</p>
 
-render(productos);
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Polo Sport"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
+</div>
 
-</script>
+<div class="bg-white p-3 rounded shadow text-center">
+<img src="https://fimgs.net/mdimg/perfume/375x500.74393.jpg" class="h-32 mx-auto">
+<h2 class="font-bold mt-2">Mandarin Sky</h2>
+<p>$120 MXN</p>
+
+<a href="https://wa.me/525539881674?text=Hola quiero comprar Mandarin Sky"
+class="bg-green-600 text-white block mt-2 py-2 rounded">
+Comprar
+</a>
+</div>
+
+</div>
+
+<footer class="text-center mt-6 p-4 bg-black text-white">
+📞 Contáctanos: 5539881674
+</footer>
 
 </body>
 </html>
